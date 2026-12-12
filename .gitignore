@@ -17,6 +17,13 @@ models/
 *.flac
 *.ogg
 *.opus
+*.aac
+*.aif
+*.aiff
+*.webm
+*.wma
+*.mp4
+*.mov
 *.safetensors
 *.onnx
 *.bin
@@ -25,6 +32,9 @@ models/
 *.npy
 *.pt
 *.pth
+*.gguf
+*.h5
+*.hdf5
 *.log
 .env
 .env.*
