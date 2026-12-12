@@ -1,0 +1,6 @@
+{
+  "scenes": [
+    {"id": "hook", "voice": "voices/your-authorized-voice.wav", "text": "Bagaimana jika satelit di atas bumi tiba-tiba berhenti bekerja?", "pause_ms": 350},
+    {"id": "explanation", "voice": "voices/your-authorized-voice.wav", "text": "Kita dapat mempelajari dampaknya dengan melihat data komunikasi dan navigasi.", "pause_ms": 0}
+  ]
+}

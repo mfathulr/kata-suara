@@ -1,0 +1,67 @@
+{
+  "version": "1.2",
+  "language": "id",
+  "description": "Controlled Indonesian voiceover benchmark suite covering 12 linguistic and acoustic categories.",
+  "cases": [
+    {
+      "id": "conv_daily",
+      "category": "indonesian_conversational",
+      "original": "Sebenarnya banyak hal kecil di sekitar kita yang sering luput dari perhatian, padahal dampaknya cukup terasa setiap hari."
+    },
+    {
+      "id": "edu_explain",
+      "category": "educational_explanation",
+      "original": "Saat cahaya melewati medium dengan kerapatan berbeda, arah rambatnya membelok karena kecepatannya berubah. Peristiwa inilah yang disebut pembiasan."
+    },
+    {
+      "id": "cur_question",
+      "category": "curiosity_question",
+      "original": "Pernahkah kamu membayangkan apa yang terjadi jika seluruh arus laut di bumi berhenti mengalir secara tiba-tiba?"
+    },
+    {
+      "id": "sci_terms",
+      "category": "scientific_terminology",
+      "original": "Fotosintesis mengubah karbon dioksida dan air menjadi glukosa serta oksigen dengan bantuan energi foton di dalam kloroplas."
+    },
+    {
+      "id": "eng_tech",
+      "category": "english_technical_terms",
+      "original": "Dalam arsitektur transformer, mekanisme self-attention membantu neural network memahami konteks antarkata pada pipeline inference lokal."
+    },
+    {
+      "id": "acronyms",
+      "category": "acronyms",
+      "original": "Sistem berbasis AI tersebut berkomunikasi melalui API lokal dengan pemanfaatan CPU dan RAM yang terukur."
+    },
+    {
+      "id": "numbers_decimals",
+      "category": "numbers_and_decimals",
+      "original": "Dari 1.250 sampel uji, tingkat akurasi meningkat dari 84,5% menjadi 96,75% setelah kalibrasi ulang."
+    },
+    {
+      "id": "currency",
+      "category": "currency",
+      "original": "Biaya operasional bulanan berhasil ditekan dari Rp2.500.000 menjadi Rp750.000 tanpa mengurangi kualitas keluaran."
+    },
+    {
+      "id": "years_dates",
+      "category": "years_and_dates",
+      "original": "Pengamatan dimulai pada 5/12/2026 dan dievaluasi kembali pada tahun 2027 untuk membandingkan hasilnya."
+    },
+    {
+      "id": "measurements",
+      "category": "measurements",
+      "original": "Sensor ditempatkan sejauh 12 km pada suhu 24,5 °C dengan massa modul sebesar 3,2 kg."
+    },
+    {
+      "id": "code_switch",
+      "category": "mixed_indonesian_english",
+      "original": "Bagaimana caranya membuat audio voiceover tetap terdengar natural meskipun ada istilah machine learning dan speech synthesis di tengah kalimat?"
+    },
+    {
+      "id": "longform_edu",
+      "category": "longform_educational_narration",
+      "original": "Setiap kali kita melihat bintang di langit malam, kita sebenarnya sedang melihat cahaya yang telah menempuh perjalanan ribuan hingga jutaan tahun. Karena kecepatan cahaya terbatas pada sekitar 300.000 km per detik, jarak kosmik otomatis menjadi mesin waktu alami. Semakin jauh sebuah galaksi dari bumi, semakin tua pula keadaan galaksi tersebut saat cahayanya akhirnya mencapai teleskop kita hari ini."
+    }
+  ]
+}
