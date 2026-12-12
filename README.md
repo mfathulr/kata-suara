@@ -54,21 +54,6 @@ The in-app guide at `http://127.0.0.1:8765/documentation` explains engines, voic
 
 Keep the preset recipes, example scenes, pronunciation defaults, source code, lockfile, and screenshots in the repository so a fresh clone has the same starting configuration. `.gitignore` keeps `models/`, `.cache/`, `preset_samples/`, `voices/`, `recordings/`, `renders/`, `outputs/`, `projects/`, generated audio, model weights, and local profile/settings files out of commits. Do not add those files with `git add -f`. Saved voice profiles and audition samples are local to each user; a clone will not reproduce them unless that user creates them again. Automated audio metrics only screen candidates; listen before approving a profile for production use.
 
-## Kokoro phonetic dictionary (`.wav` vs `.srt`)
-
-`config/kokoro_dictionary.json` is a local-only, Git-ignored dictionary for Kokoro TTS (`src/generate_kokoro.py`, `scripts/render_scene.py`, and `src/web_ui.py`). Its contents are not shown or managed in the Web UI.
-
-- During Kokoro audio synthesis (`.wav`), original terms are automatically converted to phonetic spellings.
-- During `.srt` generation (`src/generate_srt.py`), captions keep or restore the original spellings.
-- Manage or expand the dictionary locally with the JSON file or CLI:
-
-```powershell
-uv run --locked --extra studio python src/kokoro_dictionary.py list
-uv run --locked --extra studio python src/kokoro_dictionary.py add "ContohIstilah" "PelafalanFonetik"
-uv run --locked --extra studio python src/kokoro_dictionary.py to-phonetic --input scene1.txt --output scene1_kokoro.txt
-uv run --locked --extra studio python src/kokoro_dictionary.py to-original --input scene1_kokoro.txt --output scene1_srt_ready.txt
-```
-
 `scripts/` contains runnable commands; `src/` contains the Web UI and engine modules. `config/demo_scenes.json` is a scene template: replace its voice path with an authorized local WAV before using `scripts/produce.py`. Local audio, model files, caches, UI settings, and personal `projects/` stay out of Git. Automated audio checks are screening only; listen to a voice before approving it for production.
 
 ## Support
