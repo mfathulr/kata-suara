@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 from typing import Iterable
 
@@ -20,16 +21,7 @@ REQUIRED_FILES: tuple[str, ...] = (
     "onnx/vocoder.onnx",
     "onnx/tts.json",
     "onnx/unicode_indexer.json",
-    "voice_styles/M1.json",
-    "voice_styles/M2.json",
-    "voice_styles/M3.json",
-    "voice_styles/M4.json",
-    "voice_styles/M5.json",
-    "voice_styles/F1.json",
-    "voice_styles/F2.json",
-    "voice_styles/F3.json",
-    "voice_styles/F4.json",
-    "voice_styles/F5.json",
+    *(f"voice_styles/{preset['id']}.json" for preset in json.loads((ROOT / "config" / "base_presets.json").read_text(encoding="utf-8"))["supertonic-3"]),
 )
 
 

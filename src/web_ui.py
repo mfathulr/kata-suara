@@ -50,7 +50,8 @@ from kokoro_dictionary import (
 from tts_engine import RakaSupertonicEngine, postprocess_raka_wav
 from voice_blender import blend_all_profiles, blend_voice_styles
 
-RAKA_CFG_PATH = ROOT / "config" / "raka_voices.json"
+RAKA_LOCAL_CFG_PATH = ROOT / "config" / "raka_voices.json"
+RAKA_CFG_PATH = RAKA_LOCAL_CFG_PATH if RAKA_LOCAL_CFG_PATH.is_file() else ROOT / "config" / "raka_voices.example.json"
 CUSTOM_PERSONAS_PATH = ROOT / "config" / "custom_personas.json"
 UI_SETTINGS_PATH = ROOT / "config" / "ui_settings.json"
 VOICES_DIR = ROOT / "voices"
@@ -445,16 +446,16 @@ def _list_saved_wavs() -> list[dict]:
 def _list_raw_presets() -> dict[str, list[dict]]:
     """List Supertonic & Kokoro base presets along with existing raw audition WAV URLs."""
     supertonic_list: list[dict] = []
-    for gender, prefix in (("male", "M"), ("female", "F")):
-        for idx in range(1, 6):
-            pid = f"{prefix}{idx}"
-            raw_wav = PRESET_SAMPLES_DIR / "supertonic" / gender / f"{pid}.wav"
-            supertonic_list.append({
-                "id": pid,
-                "gender": gender,
-                "label": f"{pid} ({gender.title()})",
-                "audio_url": _audio_url(raw_wav) if raw_wav.is_file() else None,
-            })
+    base_presets = json.loads((ROOT / "config" / "base_presets.json").read_text(encoding="utf-8"))
+    for preset in base_presets["supertonic-3"]:
+        pid, gender = preset["id"], preset["gender"]
+        raw_wav = PRESET_SAMPLES_DIR / "supertonic" / gender / f"{pid}.wav"
+        supertonic_list.append({
+            "id": pid,
+            "gender": gender,
+            "label": f"{pid} ({gender.title()})",
+            "audio_url": _audio_url(raw_wav) if raw_wav.is_file() else None,
+        })
 
     kokoro_list: list[dict] = []
     for gender in ("male", "female"):
@@ -777,6 +778,8 @@ def get_config() -> dict:
             "is_custom": False,
         },
     }
+    if not raka_cfg["profiles"]:
+        characters.pop("raka")
 
     en_sample = (
         "At two in the morning, the archive corridor fell completely silent. "

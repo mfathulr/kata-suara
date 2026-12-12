@@ -24,7 +24,8 @@ from voice_blender import blend_all_profiles
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODELS_DIR = ROOT / "models"
-DEFAULT_CONFIG_PATH = ROOT / "config" / "raka_voices.json"
+_LOCAL_CONFIG_PATH = ROOT / "config" / "raka_voices.json"
+DEFAULT_CONFIG_PATH = _LOCAL_CONFIG_PATH if _LOCAL_CONFIG_PATH.is_file() else ROOT / "config" / "raka_voices.example.json"
 
 
 def _ffmpeg_cmd(command: list[str]) -> subprocess.CompletedProcess:

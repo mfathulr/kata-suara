@@ -11,7 +11,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODELS_DIR = ROOT / "models"
-DEFAULT_CONFIG_PATH = ROOT / "config" / "raka_voices.json"
+_LOCAL_CONFIG_PATH = ROOT / "config" / "raka_voices.json"
+DEFAULT_CONFIG_PATH = _LOCAL_CONFIG_PATH if _LOCAL_CONFIG_PATH.is_file() else ROOT / "config" / "raka_voices.example.json"
 
 
 def _load_style_json(path: Path) -> dict:

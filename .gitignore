@@ -5,11 +5,13 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+# Locally generated preset audition audio; the built-in preset catalog is tracked in config/.
 preset_samples/
 renders/
 outputs/
 voices/
 recordings/
+# Downloaded model weights, base voice styles, and derived blend states.
 models/
 *.wav
 *.mp3
@@ -43,10 +45,11 @@ models/
 Thumbs.db
 AGENTS.md
 
-# Local user data and generated project material
+# Local user data and generated project material. Keep shareable defaults in config/ tracked.
 projects/
 config/ui_settings.json
 config/kokoro_dictionary.json
 config/custom_personas.json
+config/raka_voices.json
 config/voice_profiles.json
 config/*.local.json

@@ -1,0 +1,14 @@
+{
+  "supertonic-3": [
+    {"id": "M1", "gender": "male"},
+    {"id": "M2", "gender": "male"},
+    {"id": "M3", "gender": "male"},
+    {"id": "M4", "gender": "male"},
+    {"id": "M5", "gender": "male"},
+    {"id": "F1", "gender": "female"},
+    {"id": "F2", "gender": "female"},
+    {"id": "F3", "gender": "female"},
+    {"id": "F4", "gender": "female"},
+    {"id": "F5", "gender": "female"}
+  ]
+}
