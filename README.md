@@ -2,7 +2,7 @@
 
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/mfathulr?style=flat-square&logo=githubsponsors&label=Sponsor)](https://github.com/sponsors/mfathulr)
 
-Local, CPU-focused Indonesian text-to-speech with a pinned Pocket TTS model. Optional Supertonic 3 and Kokoro tools provide a voice lab and Web UI. The repository includes code, preset definitions, and Web UI assets. Model weights, reference recordings, generated audio, and personal projects are downloaded or created locally.
+Local, CPU-focused Indonesian text-to-speech with a pinned Pocket TTS model. The Web UI runs locally with Pocket TTS; Supertonic 3 and Kokoro are optional engines. The repository includes code, preset definitions, and Web UI assets. Model weights, reference recordings, generated audio, and personal projects are downloaded or created locally.
 
 ## Web UI preview
 
@@ -45,6 +45,8 @@ uv run --locked --extra studio python src/web_ui.py --port 8765
 ```
 
 Open `http://127.0.0.1:8765`. Select **Pocket TTS**, choose the built-in **Alba Casual** voice, enter a short Indonesian sentence, and click **Preview Audio**. The first synthesis downloads the pinned Pocket TTS assets into the local cache. The Web UI starts without the optional engines; their controls become available when their files are installed.
+
+This application is intended for use on your own computer. The server binds to `127.0.0.1` by default; keep it local rather than exposing its file and synthesis endpoints to the internet.
 
 To enable **Supertonic 3**, stop the server, run the pinned asset installer, and start the server again:
 
