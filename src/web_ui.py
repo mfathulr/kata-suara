@@ -64,12 +64,13 @@ SHOWCASE_DIR = ROOT / ".cache" / "ui_showcase"
 EXPORT_DIR = ROOT / ".cache" / "ui_exports"
 POCKET_REFS_DIR = VOICES_DIR / "references"
 STATIC_INDEX = ROOT / "src" / "static" / "index.html"
+BASE_PRESETS = json.loads((ROOT / "config" / "base_presets.json").read_text(encoding="utf-8"))
 
 POCKET_DEFAULT_CONFIG = (
     "hf://anak10thn/pocket-tts-indonesian/indonesian_6l.yaml"
     "@17257664e384561c957b02ac92edd1a24807f0e5"
 )
-POCKET_DEFAULT_VOICE = "hf://kyutai/tts-voices/alba-mackenna/casual.wav"
+POCKET_DEFAULT_VOICE = BASE_PRESETS["pocket-tts"][0]["voice"]
 
 app = FastAPI(title="KataSuara", version="1.0.0")
 app.mount("/static", StaticFiles(directory=str(ROOT / "src" / "static")), name="static")
@@ -446,8 +447,7 @@ def _list_saved_wavs() -> list[dict]:
 def _list_raw_presets() -> dict[str, list[dict]]:
     """List Supertonic & Kokoro base presets along with existing raw audition WAV URLs."""
     supertonic_list: list[dict] = []
-    base_presets = json.loads((ROOT / "config" / "base_presets.json").read_text(encoding="utf-8"))
-    for preset in base_presets["supertonic-3"]:
+    for preset in BASE_PRESETS["supertonic-3"]:
         pid, gender = preset["id"], preset["gender"]
         raw_wav = PRESET_SAMPLES_DIR / "supertonic" / gender / f"{pid}.wav"
         supertonic_list.append({
@@ -458,14 +458,15 @@ def _list_raw_presets() -> dict[str, list[dict]]:
         })
 
     kokoro_list: list[dict] = []
-    for gender in ("male", "female"):
-        for wav in sorted((PRESET_SAMPLES_DIR / "kokoro" / gender).glob("*.wav")):
-            kokoro_list.append({
-                "id": wav.stem,
-                "gender": gender,
-                "label": f"{wav.stem} ({gender.title()})",
-                "audio_url": _audio_url(wav),
-            })
+    for pid in BASE_PRESETS["kokoro-onnx"]:
+        gender = "female" if pid[1] == "f" else "male"
+        raw_wav = PRESET_SAMPLES_DIR / "kokoro" / gender / f"{pid}.wav"
+        kokoro_list.append({
+            "id": pid,
+            "gender": gender,
+            "label": f"{pid} ({gender.title()})",
+            "audio_url": _audio_url(raw_wav) if raw_wav.is_file() else None,
+        })
     return {"supertonic": supertonic_list, "kokoro": kokoro_list}
 
 
@@ -980,14 +981,7 @@ def get_config() -> dict:
             "languages": POCKET_LANGUAGES,
             "supports_blend": False,
             "supports_clone": True,
-            "presets": [
-                {
-                    "id": "alba_casual",
-                    "name": "Alba Casual (Kyutai Preset)",
-                    "kind": "preset",
-                    "voice": POCKET_DEFAULT_VOICE,
-                },
-            ],
+            "presets": [{**preset, "kind": "preset"} for preset in BASE_PRESETS["pocket-tts"]],
             "defaults": {
                 "temperature": 0.3,
                 "eos_threshold": -6.0,

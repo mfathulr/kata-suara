@@ -14,9 +14,15 @@ The local studio includes a home dashboard and a playground for choosing a voice
 
 To open the Web UI locally, follow the [Web UI setup](#web-ui-and-optional-voice-lab) below, then visit `http://127.0.0.1:8765`.
 
+## Requirements
+
+- Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.12, and an internet connection for the first model download. The commands below use PowerShell on Windows. `uv` can install a compatible Python if needed.
+- CPU inference is supported; a GPU is not required.
+- [FFmpeg](https://ffmpeg.org/download.html) on `PATH` is needed for audio mastering and MP3/M4A export. Basic WAV preview works without it.
+
 ## Install and try Pocket TTS
 
-Requires [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.12. From a clone of this repo, run in PowerShell:
+From a clone of this repo, run:
 
 ```powershell
 git clone https://github.com/mfathulr/kata-suara.git
@@ -34,6 +40,7 @@ Install the studio dependencies and start the local Web UI:
 
 ```powershell
 uv sync --locked --extra studio
+$env:HF_HOME = "$PWD\.cache\huggingface"
 uv run --locked --extra studio python src/web_ui.py --port 8765
 ```
 
@@ -46,7 +53,18 @@ uv run --locked --extra studio python scripts/setup_models.py
 uv run --locked --extra studio python src/web_ui.py --port 8765
 ```
 
-The built-in M1–M5/F1–F5 preset catalog is tracked in [`config/base_presets.json`](config/base_presets.json) and used by both the installer and Web UI. The installer downloads the corresponding Supertonic 3 style data and ONNX files into the ignored `models/` directory. After setup, choose a base preset in Playground, enter a short script, and generate a preview. A fresh clone has the same preset choices but no prerecorded audition audio. Optional Kokoro requires `models/kokoro/kokoro-v1.0.onnx` and `models/kokoro/voices-v1.0.bin` supplied separately; this repository does not install them automatically. FFmpeg on `PATH` is needed for mastering and MP3/M4A exports.
+The built-in preset catalog is tracked in [`config/base_presets.json`](config/base_presets.json): Alba Casual for Indonesian Pocket TTS, M1–M5/F1–F5 for Supertonic 3, and the 54 base voices in Kokoro's `voices-v1.0.bin`. The Web UI reads the catalog even when no audition WAV files exist. The installer downloads Supertonic 3 style data and ONNX files into the ignored `models/` directory. After setup, choose a base preset in Playground, enter a short script, and generate a preview. A fresh clone has the same preset choices but no prerecorded audition audio.
+
+To enable **optional Kokoro**, download its v1.0 model and voice archive from the [kokoro-onnx model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1) into the paths expected by this app. These files are large and remain outside Git:
+
+```powershell
+New-Item -ItemType Directory -Force models\kokoro | Out-Null
+Invoke-WebRequest -Uri "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx" -OutFile "models\kokoro\kokoro-v1.0.onnx"
+Invoke-WebRequest -Uri "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin" -OutFile "models\kokoro\voices-v1.0.bin"
+uv run --locked --extra studio python src/web_ui.py --port 8765
+```
+
+Choose **Kokoro ONNX** and a base voice in Playground to try it. If the server was already running, stop it before restarting. Kokoro is optional for Indonesian Pocket TTS.
 
 The in-app guide at `http://127.0.0.1:8765/documentation` explains engines, voice profiles, synthesis controls, configuration, and export in plain language. The About page is at `/about`.
 
@@ -54,7 +72,7 @@ The in-app guide at `http://127.0.0.1:8765/documentation` explains engines, voic
 
 Keep the built-in preset catalog (`config/base_presets.json`), example scenes (`config/demo_scenes.json`), pronunciation defaults (`config/pronunciation.json`), benchmark text, source code, lockfile, Web UI assets, and screenshots in the repository so a fresh clone has the same starting configuration. Personal Raka blends in `config/raka_voices.json` stay local; an empty example configuration lets base Supertonic presets work on a new clone. `.gitignore` keeps `models/`, `.cache/`, `preset_samples/`, `voices/`, `recordings/`, `renders/`, `outputs/`, `projects/`, generated audio, model weights, and local profile/settings files out of commits. Do not add those files with `git add -f`. Saved voice profiles and audition samples are local to each user; a clone will not reproduce them unless that user creates them again. Automated audio metrics only screen candidates; listen before approving a profile for production use.
 
-`scripts/` contains runnable commands; `src/` contains the Web UI and engine modules. `config/demo_scenes.json` is a scene template: replace its voice path with an authorized local WAV before using `scripts/produce.py`. Local audio, model files, caches, UI settings, and personal `projects/` stay out of Git. Automated audio checks are screening only; listen to a voice before approving it for production.
+`scripts/` contains runnable commands; `src/` contains the Web UI and engine modules. `config/demo_scenes.json` is a scene template: replace its voice path with an authorized local WAV before using `scripts/produce.py`.
 
 ## Support
 
